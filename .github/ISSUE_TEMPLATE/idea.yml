@@ -1,0 +1,34 @@
+name: "📜 Proponer una misión"
+description: "Una idea para que Freetnes sea mejor."
+title: "[Misión] "
+labels: ["misión propuesta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **El Sistema escucha.**
+        Las mejores ideas se vuelven misiones de la siguiente versión.
+  - type: textarea
+    id: idea
+    attributes:
+      label: "¿Cuál es tu idea?"
+      placeholder: "Que el Monje tenga una rutina de movilidad para la mañana…"
+    validations:
+      required: true
+  - type: textarea
+    id: por_que
+    attributes:
+      label: "¿Qué te ayudaría a lograr?"
+      placeholder: "Entrenar antes del trabajo sin calentar tanto tiempo."
+  - type: dropdown
+    id: clase
+    attributes:
+      label: "¿Para qué clase?"
+      options:
+        - "Para todas"
+        - "Guerrero"
+        - "Tanque"
+        - "Corredor"
+        - "Asesino"
+        - "Monje"
+        - "Explorador"

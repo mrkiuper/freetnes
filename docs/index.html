@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freetnes</title>
+<meta name="description" content="App de ejercicio RPG para Android. Gratis, sin anuncios y sin cuenta.">
+<meta property="og:title" content="Freetnes · El Sistema despierta">
+<meta property="og:description" content="Entrena. Sube de nivel. App de ejercicio RPG para Android, gratis.">
+<meta property="og:image" content="https://mrkiuper.github.io/freetnes/img/social_preview.png">
+<meta property="og:url" content="https://mrkiuper.github.io/freetnes/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/cofre_t_0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Cinzel:wght@700;900&family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: la página de una app-videojuego, con el pulso de su pantalla de carga
+   IDEA la propia app: entras por la pantalla de carga del Sistema y el botón de descarga es un cofre
+   PICTURE el banner animado del llano y el cofre que se abre al tocarlo
+   COLOUR los 3 temas de la app: Tinta (papel/tinta/rojo), Consola (negro/verde/ámbar), Fantasía (morado/oro/lila)
+   TYPE Press Start 2P / VT323 / Cinzel para títulos según tema + Nunito Sans para el texto
+   LAYOUT laptop: banner a todo lo ancho, cofre y texto debajo en dos columnas; móvil: banner, cofre, texto */
+:root{--papel:#e9e5d9;--tinta:#22211e;--medio:#807d74;--resalte:#b3362b;--sobre:#e9e5d9;--titulo:"Press Start 2P",monospace;--tam:1}
+:root[data-estilo=c]{--papel:#060e08;--tinta:#82ffa0;--medio:#22823c;--resalte:#ffb000;--sobre:#060e08;--titulo:"VT323",monospace;--tam:1.9}
+:root[data-estilo=f]{--papel:#160d20;--tinta:#fad478;--medio:#825a2c;--resalte:#c9a2ff;--sobre:#1a0f22;--titulo:"Cinzel",serif;--tam:1.35}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+:root[data-estilo=c],:root[data-estilo=f]{color-scheme:dark}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{image-rendering:pixelated}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ancho{max-width:1120px;margin-inline:auto}
+h1,h2,h3,.logo{font-family:var(--titulo);font-weight:900;line-height:1.1;letter-spacing:0}
+h2{font-size:calc(18px*var(--tam));margin:0 0 18px;border-bottom:2px solid var(--medio);padding-bottom:10px}
+a{color:var(--resalte)}
+/* cabecera */
+.cab{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--papel);border-bottom:2px solid var(--tinta);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.logo{font-size:calc(15px*var(--tam));margin-right:auto}
+.temas{display:flex;gap:6px;flex-wrap:wrap}
+.temas button{font:900 12px "Nunito Sans",sans-serif;letter-spacing:.5px;padding:9px 12px;min-height:40px;background:transparent;color:var(--tinta);border:2px solid var(--tinta);cursor:pointer}
+.temas button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.temas button:focus-visible,.cofre:focus-visible{outline:3px solid var(--resalte);outline-offset:3px}
+/* portada */
+.banner{display:block;width:100%;height:auto;border:2px solid var(--tinta)}
+.portada{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
+.portada p{margin:0 0 12px;max-width:60ch}
+.lema{font-family:var(--titulo);font-size:calc(14px*var(--tam));color:var(--resalte);margin-bottom:14px!important}
+.insignias{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.insignias span{font:900 12px "Nunito Sans",sans-serif;border:2px solid var(--tinta);display:inline-flex}
+.insignias b{padding:3px 8px}.insignias i{font-style:normal;padding:3px 8px;background:var(--resalte);color:var(--sobre)}
+.cofre{display:grid;justify-items:center;gap:10px;background:none;border:0;color:var(--tinta);cursor:pointer;font:inherit;width:100%}
+.cofre img{width:min(260px,70vw);height:auto}
+.cofre .rotulo{font-family:var(--titulo);font-size:calc(13px*var(--tam));background:var(--tinta);color:var(--papel);padding:14px 18px;border:3px solid var(--resalte)}
+.cofre:hover .rotulo{background:var(--resalte);color:var(--sobre)}
+.nota{font-size:13px;color:var(--medio)}
+/* hoja */
+.hoja{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start}
+.hoja img{width:180px;height:180px}
+.ficha{width:100%;border-collapse:collapse}
+.ficha th,.ficha td{border:2px solid var(--tinta);padding:8px 12px;text-align:left;vertical-align:top}
+.ficha th{font-size:13px;letter-spacing:1px;white-space:nowrap;width:1%}
+.atr{display:grid;gap:8px;margin-top:22px}
+.atr div{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:center;font-size:15px}
+.atr b{font-size:13px;letter-spacing:1px}
+.barra{height:14px;border:2px solid var(--tinta);display:flex}.barra i{background:var(--tinta)}
+/* rejillas */
+.gifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:center}
+.gifs img{width:100%;max-height:220px;object-fit:contain;border:2px solid var(--tinta);background:var(--papel)}
+.pantallas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pantallas img{width:100%;height:auto}
+.jefes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.jefes img,.jefes span{width:100%;aspect-ratio:1;border:2px solid var(--medio)}
+.jefes span{display:grid;place-items:center;font-family:var(--titulo);font-size:calc(20px*var(--tam));color:var(--medio)}
+.clases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.clases figure{margin:0;border:2px solid var(--tinta);padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.clases img{width:96px;height:96px}
+.clases b{font-family:var(--titulo);font-size:calc(12px*var(--tam));color:var(--resalte)}
+.clases q{display:block;font-style:italic;font-size:15px;margin-top:6px}
+.pie{border-top:2px solid var(--tinta);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:15px}
+/* pantalla de carga */
+.carga{position:fixed;inset:0;z-index:20;background:var(--papel);display:grid;grid-template-rows:1fr auto;cursor:pointer;transition:opacity .5s}
+.carga.fuera{opacity:0;pointer-events:none}
+.carga>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carga .velo{position:absolute;inset:0;background:linear-gradient(transparent 35%,var(--papel) 85%)}
+.carga .logo2{position:relative;text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + 8vh);font-family:var(--titulo);font-size:calc(26px*var(--tam));text-shadow:0 0 0 var(--papel),3px 3px 0 var(--papel),-3px -3px 0 var(--papel)}
+.carga .caja{position:relative;margin:0 auto calc(env(safe-area-inset-bottom,0px) + 7vh);width:min(440px,88vw);border:2px solid var(--tinta);background:var(--papel);padding:14px 16px;font-size:14px}
+.carga .linea{opacity:.65}.carga .linea.ya::before{content:"✓ "}.carga .linea:last-child{opacity:1}
+.carga .avance{height:12px;border:2px solid var(--tinta);margin-top:10px}.carga .avance i{display:block;height:100%;width:0;background:var(--tinta)}
+.carga small{display:block;text-align:center;margin-top:8px;color:var(--medio)}
+@media(max-width:820px){.portada,.hoja{grid-template-columns:minmax(0,1fr)}.gifs,.clases{grid-template-columns:minmax(0,1fr)}.pantallas{grid-template-columns:repeat(2,minmax(0,1fr))}.jefes{grid-template-columns:repeat(4,minmax(0,1fr))}.atr div{grid-template-columns:100px minmax(0,1fr)}.atr div span{grid-column:1/-1;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.carga{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="carga" id="carga" role="status" aria-label="Cargando">
+  <img data-src="carga" alt="">
+  <div class="velo"></div>
+  <div class="logo2">FREETNES</div>
+  <div class="caja"><div id="lineas"></div><div class="avance"><i id="avance"></i></div><small>Toca para entrar</small></div>
+</div>
+
+<header class="cab band">
+  <span class="logo">FREETNES</span>
+  <div class="temas" role="group" aria-label="Estilo de la página">
+    <button data-estilo="t">TINTA</button><button data-estilo="c">CONSOLA</button><button data-estilo="f">FANTASÍA</button>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="ancho">
+  <img class="banner" data-src="banner" alt="Freetnes: el Sistema despierta">
+  <div class="portada">
+    <div>
+      <p class="lema">Tu entrenamiento, convertido en aventura.</p>
+      <p><b>Freetnes</b> arma tu plan de ejercicio de la semana según tus días libres, tu horario y tu equipo. Cada entrenamiento es una <b>misión</b> con rango de F a S: ganas <b>XP</b>, subes de <b>nivel</b>, abres <b>cofres</b> y vences <b>jefes</b>.</p>
+      <p>Sirve para gimnasio, casa, bici, correr, caminar, HIIT y deportes. No necesitas crear cuenta.</p>
+      <div class="insignias"><span><b>VERSIÓN</b><i>3.0</i></span><span><b>ANDROID</b><i>8+</i></span><span><b>PRECIO</b><i>GRATIS</i></span><span><b>ANUNCIOS</b><i>CERO</i></span><span><b>TUS DATOS</b><i>EN TU TELÉFONO</i></span></div>
+    </div>
+    <a class="cofre" id="cofre" href="https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk">
+      <img id="cofreImg" data-src="cofre" data-cuadro="0" alt="Cofre">
+      <span class="rotulo" id="cofreRotulo">▶ ABRIR Y DESCARGAR</span>
+      <span class="nota">APK para Android · <span id="cofreNota">toca el cofre</span></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="band"><div class="ancho">
+  <h2>⚔ Hoja de personaje</h2>
+  <div class="hoja">
+    <img data-src="clase_guerrero" alt="Guerrero">
+    <div>
+      <table class="ficha">
+        <tr><th>CLASE</th><td>App de entrenamiento con alma de videojuego</td></tr>
+        <tr><th>NIVEL</th><td>3.0 · «El Sistema despierta»</td></tr>
+        <tr><th>PLATAFORMA</th><td>Android 8 o más</td></tr>
+        <tr><th>PRECIO</th><td>Gratis, sin anuncios y sin cuenta</td></tr>
+        <tr><th>INVENTARIO</th><td>Plan semanal automático · GPS para bici, correr y caminar · HIIT y movilidad guiados · fotos de progreso cifradas</td></tr>
+      </table>
+      <div class="atr" id="atr"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="ancho">
+  <h2>🎬 Así se siente</h2>
+  <div class="gifs">
+    <figure><img data-src="gif_rango" alt="Rango S"><figcaption>Tu rango cae con humo al terminar</figcaption></figure>
+    <figure><img data-src="gif_sello" alt="Sello VENCIDO"><figcaption>Sellas a los jefes que vences</figcaption></figure>
+    <figure><img data-src="gif_victoria" alt="Victoria"><figcaption>Cada sesión termina en victoria</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="ancho">
+  <h2>📱 En tu teléfono</h2>
+  <div class="pantallas">
+    <img data-src="pantalla_entreno" alt="Sesión de gimnasio"><img data-src="pantalla_gremio" alt="Gremio"><img data-src="pantalla_heroe" alt="Héroe"><img data-src="pantalla_misiones" alt="Misiones y habilidades">
+  </div>
+  <p class="nota">Pantallas con datos de ejemplo. Cambia el estilo arriba para verlas en Tinta, Consola o Fantasía.</p>
+</div></section>
+
+<section class="band"><div class="ancho">
+  <h2>👹 Bestiario</h2>
+  <div class="jefes" id="jefes"></div>
+  <p class="nota">16 jefes y guardianes te esperan. Los que no has encontrado salen como «?». ¿Cuántos sellarás?</p>
+</div></section>
+
+<section class="band"><div class="ancho">
+  <h2>📜 Las clases y su crónica</h2>
+  <div class="clases" id="clases"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="ancho pie">
+  <a href="https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk">Descargar Freetnes 3.0</a>
+  <a href="https://github.com/mrkiuper/freetnes/releases">Todas las versiones</a>
+  <span class="nota">Gratis · sin anuncios · tus datos se quedan en tu teléfono · arte hecho con PixelLab</span>
+</div></footer>
+
+<script>
+{
+const raiz = document.documentElement;
+const ATR = [['FUERZA',8,'gimnasio, calistenia, isométricos'],['RESISTENCIA',9,'bici, correr, caminar, nadar'],['AGILIDAD',7,'HIIT, saltos y deportes'],['MOVILIDAD',7,'movilidad guiada y estiramientos'],['DIVERSIÓN',10,'XP, rangos F–S, jefes y cofres'],['PRIVACIDAD',10,'todo se queda en tu teléfono']];
+const CLASES = [['guerrero','No nace con espada: la forja.'],['tanque','Le dijeron que era lento. Respondió cargando la barra un poco más.'],['corredor','Su enemigo no es la distancia: es la voz que dice «ya fue suficiente».'],['asesino','No camina: se impulsa.'],['monje','Entrena despacio para moverse sin dolor muchos años.'],['explorador','El mundo entero es su sala de entrenamiento.']];
+const JEFES = ['g1_umbral','m1_pereza','m2_sofa','m9_fantasma'];
+const FRASES = ['Conectando con el jugador…','Leyendo misiones…','Despertando a los guardianes…','Puliendo los trofeos…','Abriendo la Base…'];
+
+document.getElementById('atr').innerHTML = ATR.map(([n,v,d]) =>
+  `<div><b>${n}</b><span class="barra" aria-label="${v} de 10"><i style="width:${v*10}%"></i></span><span>${d}</span></div>`).join('');
+document.getElementById('jefes').innerHTML =
+  JEFES.map(j => `<img data-src="jefe_${j}" alt="Jefe">`).join('') + '<span>?</span>'.repeat(12);
+document.getElementById('clases').innerHTML = CLASES.map(([c,f]) =>
+  `<figure><img data-src="clase_${c}" alt="${c}"><figcaption><b>${c.toUpperCase()}</b><q>${f}</q></figcaption></figure>`).join('');
+
+function pintar(){
+  const e = raiz.dataset.estilo;
+  document.querySelectorAll('img[data-src]').forEach(img => {
+    const b = img.dataset.src;
+    const ext = b.startsWith('gif_') || b === 'banner' ? 'gif' : 'png';
+    img.src = b === 'cofre' ? `img/cofre_${e}_${img.dataset.cuadro}.png` : `img/${b}_${e}.${ext}`;
+  });
+  document.querySelectorAll('.temas button').forEach(x => x.setAttribute('aria-pressed', x.dataset.estilo === e));
+}
+function elegir(e){ raiz.dataset.estilo = e; try{ localStorage.setItem('estilo', e); }catch(_){} pintar(); }
+let guardado = null; try{ guardado = localStorage.getItem('estilo'); }catch(_){}
+const oscuro = raiz.dataset.theme === 'dark' || (!raiz.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+raiz.dataset.estilo = guardado || (oscuro ? 'c' : 't');
+document.querySelectorAll('.temas button').forEach(b => b.addEventListener('click', () => elegir(b.dataset.estilo)));
+pintar();
+
+// Pantalla de carga: frases del Sistema y barra.
+const carga = document.getElementById('carga'), lineas = document.getElementById('lineas'), avance = document.getElementById('avance');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const total = quieto ? 600 : 4200, t0 = performance.now();
+let mostradas = 0, terminado = false;
+function cerrar(){ if (terminado) return; terminado = true; carga.classList.add('fuera'); setTimeout(() => carga.hidden = true, 550); }
+function paso(t){
+  if (terminado) return;
+  const f = Math.min(1, (t - t0) / total);
+  avance.style.width = (f * 100) + '%';
+  const deben = Math.min(FRASES.length, Math.floor(f * FRASES.length) + 1);
+  while (mostradas < deben){
+    const d = document.createElement('div'); d.className = 'linea'; d.textContent = FRASES[mostradas];
+    lineas.querySelectorAll('.linea').forEach(x => x.classList.add('ya'));
+    lineas.appendChild(d); mostradas++;
+    while (lineas.children.length > 3) lineas.firstChild.remove();
+  }
+  if (f >= 1) setTimeout(cerrar, 350); else requestAnimationFrame(paso);
+}
+carga.addEventListener('click', cerrar);
+requestAnimationFrame(paso);
+
+// El botón de descarga es un cofre que se abre.
+const cofre = document.getElementById('cofre'), img = document.getElementById('cofreImg');
+let abierto = false;
+cofre.addEventListener('click', ev => {
+  if (abierto) return;
+  ev.preventDefault();
+  let k = 0;
+  const abrir = setInterval(() => {
+    k++; img.dataset.cuadro = k; pintar();
+    if (k >= 6){
+      clearInterval(abrir); abierto = true;
+      document.getElementById('cofreRotulo').textContent = '¡BOTÍN! DESCARGANDO…';
+      document.getElementById('cofreNota').textContent = 'si no empieza, toca otra vez';
+      location.href = cofre.href;
+    }
+  }, quieto ? 20 : 130);
+});
+}
+</script>
+
+</body>
+</html>

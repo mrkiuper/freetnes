@@ -1,0 +1,65 @@
+name: "🐛 Reportar una criatura"
+description: "Un Bichobit, Polillón o Erratón hizo fallar la app. Ayúdanos a cazarlo."
+title: "[Criatura] "
+labels: ["criatura", "sin clasificar"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **El Sistema detecta una anomalía.**
+        Cuéntanos qué viste. Cuantos más detalles, más rápido cae.
+  - type: textarea
+    id: que_paso
+    attributes:
+      label: "¿Qué hizo la criatura?"
+      description: "Qué pasó y qué esperabas que pasara."
+      placeholder: "Al terminar la sesión de bici, el cofre no se abrió…"
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: "¿Dónde apareció?"
+      description: "Los pasos para volver a encontrarlo."
+      placeholder: |
+        1. Entré a Base
+        2. Toqué «Empezar»
+        3. …
+  - type: dropdown
+    id: peligro
+    attributes:
+      label: "Rango de peligro"
+      description: "¿Qué tan grave es?"
+      options:
+        - "F · Detalle visual, casi no se nota"
+        - "D · Molesta pero se puede seguir"
+        - "C · Una función no sirve bien"
+        - "B · No puedo terminar algo importante"
+        - "A · Perdí datos o progreso"
+        - "S · La app se cierra o no abre"
+    validations:
+      required: true
+  - type: dropdown
+    id: estilo
+    attributes:
+      label: "Estilo que usabas"
+      options:
+        - "Tinta electrónica"
+        - "Consola"
+        - "Consola fantasía"
+  - type: input
+    id: version
+    attributes:
+      label: "Versión de la app"
+      description: "Está en Ajustes, abajo del todo."
+      placeholder: "3.0.0"
+  - type: input
+    id: telefono
+    attributes:
+      label: "Teléfono"
+      placeholder: "Marca, modelo y versión de Android"
+  - type: textarea
+    id: capturas
+    attributes:
+      label: "Capturas de la criatura"
+      description: "Si tienes capturas de pantalla, arrástralas aquí."

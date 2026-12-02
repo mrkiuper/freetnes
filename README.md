@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="img/insignia_version.png" height="22" alt="Versión 3.0">
+  <img src="img/insignia_version.png" height="22" alt="Versión 3.1">
   <img src="img/insignia_android.png" height="22" alt="Android">
   <img src="img/insignia_precio.png" height="22" alt="Gratis">
   <img src="img/insignia_anuncios.png" height="22" alt="Sin anuncios">
@@ -15,7 +15,7 @@
 </p>
 
 <h3 align="center">
-  <a href="https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk">▶ DESCARGAR FREETNES 3.0</a>
+  <a href="https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk">▶ DESCARGAR FREETNES 3.1</a>
 </h3>
 <p align="center">
   <sub><a href="https://mrkiuper.github.io/freetnes/">Página del juego</a> · <a href="https://github.com/mrkiuper/freetnes/releases">Todas las versiones</a></sub>
@@ -38,7 +38,7 @@
 | | |
 |---|---|
 | **CLASE** | App de entrenamiento con alma de videojuego |
-| **NIVEL** | 3.0 · «El Sistema despierta» |
+| **NIVEL** | 3.1 · «El Diario del héroe» |
 | **PLATAFORMA** | Android 8 o más |
 | **PRECIO** | Gratis · sin anuncios · sin cuenta |
 | **INVENTARIO** | Plan semanal automático · GPS para bici, correr y caminar · HIIT y movilidad guiados · fotos de progreso cifradas |
@@ -54,7 +54,7 @@ FUERZA       ▰▰▰▰▰▰▰▰▱▱  gimnasio, calistenia, isométricos
 RESISTENCIA  ▰▰▰▰▰▰▰▰▰▱  bici, correr, caminar, nadar
 AGILIDAD     ▰▰▰▰▰▰▰▱▱▱  HIIT, saltos, deportes
 MOVILIDAD    ▰▰▰▰▰▰▰▱▱▱  movilidad guiada y estiramientos
-DIVERSIÓN    ▰▰▰▰▰▰▰▰▰▰  XP, rangos F–S, jefes y cofres
+DIVERSIÓN    ▰▰▰▰▰▰▰▰▰▰  XP, rangos F–S con marcas, jefes y cofres
 PRIVACIDAD   ▰▰▰▰▰▰▰▰▰▰  todo se queda en tu teléfono
 ```
 
@@ -108,12 +108,12 @@ PRIVACIDAD   ▰▰▰▰▰▰▰▰▰▰  todo se queda en tu teléfono
 
 ## 🧭 Cómo instalarla
 
-1. Toca **[DESCARGAR FREETNES 3.0](https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk)** desde tu teléfono Android.
+1. Toca **[DESCARGAR FREETNES 3.1](https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk)** desde tu teléfono Android.
 2. Abre el archivo `Freetnes.apk`. Si el teléfono lo pide, permite «instalar apps de origen desconocido».
 3. Crea tu personaje y elige tu clase.
 
 Si ya la tenías, instala encima: tu progreso se queda.
 
-## 👹 ¿Viste un monstruo?
+## 🐛 ¿Viste una criatura?
 
-Si algo falla, [repórtalo aquí](https://github.com/mrkiuper/freetnes/issues/new/choose). Si tienes una idea, propónla como **misión**.
+Si un Bichobit, Polillón o Erratón hace fallar la app, [repórtalo aquí](https://github.com/mrkiuper/freetnes/issues/new/choose). Si tienes una idea, propónla como **misión**.

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="img/insignia_version.png" height="22" alt="Versión 3.2">
+  <img src="img/insignia_version.png" height="22" alt="Versión 3.3">
   <img src="img/insignia_android.png" height="22" alt="Android">
   <img src="img/insignia_precio.png" height="22" alt="Gratis">
   <img src="img/insignia_anuncios.png" height="22" alt="Sin anuncios">
@@ -15,7 +15,7 @@
 </p>
 
 <h3 align="center">
-  <a href="https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk">▶ DESCARGAR FREETNES 3.2</a>
+  <a href="https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk">▶ DESCARGAR FREETNES 3.3</a>
 </h3>
 <p align="center">
   <sub><a href="https://mrkiuper.github.io/freetnes/">Página del juego</a> · <a href="https://github.com/mrkiuper/freetnes/releases">Todas las versiones</a></sub>
@@ -38,7 +38,7 @@
 | | |
 |---|---|
 | **CLASE** | App de entrenamiento con alma de videojuego |
-| **NIVEL** | 3.2 · «Bajo la luna» |
+| **NIVEL** | 3.3 · «El Cuerpo» |
 | **PLATAFORMA** | Android 8 o más |
 | **PRECIO** | Gratis · sin anuncios · sin cuenta |
 | **INVENTARIO** | Plan semanal automático · GPS para bici, correr y caminar · HIIT y movilidad guiados · fotos de progreso cifradas |
@@ -108,7 +108,7 @@ PRIVACIDAD   ▰▰▰▰▰▰▰▰▰▰  todo se queda en tu teléfono
 
 ## 🧭 Cómo instalarla
 
-1. Toca **[DESCARGAR FREETNES 3.2](https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk)** desde tu teléfono Android.
+1. Toca **[DESCARGAR FREETNES 3.3](https://github.com/mrkiuper/freetnes/releases/latest/download/Freetnes.apk)** desde tu teléfono Android.
 2. Abre el archivo `Freetnes.apk`. Si el teléfono lo pide, permite «instalar apps de origen desconocido».
 3. Crea tu personaje y elige tu clase.
 
